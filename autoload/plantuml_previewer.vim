@@ -137,6 +137,11 @@ function! s:include_path() "{{{
   return s:is_zero(path) ? s:default_include_path : path
 endfunction "}}}
 
+function! s:cmd_options() "{{{
+  let options = get(g:, 'plantuml_previewer#plantuml_options', 0)
+  return s:is_zero(options) ? '' : options
+endfunction "}}}
+
 function! s:save_format() "{{{
   return get(g:, 'plantuml_previewer#save_format', 'png')
 endfunction "}}}
@@ -201,6 +206,7 @@ function! plantuml_previewer#refresh(bufnr) "{{{
        \ s:update_viewer_script_path,
        \ s:java_path(),
        \ s:jar_path(),
+       \ s:cmd_options(),
        \ puml_src_path,
        \ s:normalize_path(output_dir_path),
        \ s:normalize_path(output_path),
